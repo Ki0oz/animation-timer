@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Test Video</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- gradient -->
+<div class="gradient-bg">
+    <svg viewBox="0 0 100vw 100vw" xmlns="http://www.w3.org/2000/svg" class="noiseBg">
+        <filter id="noiseFilterBg">
+            <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)" />
+    </svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="svgBlur">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix
+                        in="blur"
+                        mode="matrix"
+                        values="1 0 0 0 0
+                            0 1 0 0 0
+                            0 0 1 0 0
+                            0 0 0 18 -8"
+                        result="goo"
+                />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- background -->
+    <div class="gradients-container">
+        <div class="g1"></div>
+        <div class="g2"></div>
+        <div class="g3"></div>
+        <div class="g4"></div>
+        <div class="g5"></div>
+        <div class="interactive"></div>
+    </div>
+
+    <!-- logo -->
+    <div class="wrapper">
+        <img id="event" src="event.svg" alt="event">
+    </div>
+</div>
+
+<!-- timer -->
+<div id="centerTimer" class="hidden">00:00</div>
+
+<!-- girl -->
+<img id="girl" src="girl.svg" alt="girl" class="girl">
+
+<!-- tent left -->
+<img id="tentacleLeft1" src="tent_1.png" class="tentacle left1">
+<img id="tentacleLeft2" src="tent_b_2.png" class="tentacle left2">
+<img id="tentacleLeft3" src="tent_3.png" class="tentacle left3">
+<img id="tentacleLeft4" src="tent_b_1.png" class="tentacle left4">
+<img id="tentacleLeft5" src="tent_5.png" class="tentacle left5">
+
+<!-- tent right -->
+<img id="tentacleRight1" src="tent_6.png" class="tentacle right1">
+<img id="tentacleRight2" src="tent_b_3.png" class="tentacle right2">
+<img id="tentacleRight3" src="tent_4.png" class="tentacle right3">
+<img id="tentacleRight4" src="tent_2.png" class="tentacle right4">
+<img id="tentacleRight5" src="tent_b_2.png" class="tentacle right5">
+
+<!-- fisch -->
+<div id="fish-container"></div>
+
+<!-- button-->
+<button class="left-button" id="playFullscreen">▶</button>
+
+
+<script>
+    let countdown;
+    let timeLeft = 0;
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('centerTimer').textContent =
+            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        clearInterval(countdown);
+        countdown = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                updateTimerDisplay();
+            } else {
+                clearInterval(countdown);
+                document.getElementById('event').style.display = 'block';
+                document.getElementById('centerTimer').style.display = 'none';
+                hideGirlAndTentacles();
+            }
+        }, 1000);
+    }
+
+    function showGirlAndTentacles() {
+        document.getElementById('girl').classList.add('show');
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById(`tentacleLeft${i}`).classList.add('show');
+            document.getElementById(`tentacleRight${i}`).classList.add('show');
+        }
+    }
+
+    function hideGirlAndTentacles() {
+        document.getElementById('girl').classList.remove('show');
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById(`tentacleLeft${i}`).classList.remove('show');
+            document.getElementById(`tentacleRight${i}`).classList.remove('show');
+        }
+    }
+
+    document.getElementById('playFullscreen').addEventListener('click', () => {
+        const input = prompt("Test Time:", "5");
+        const minutes = parseInt(input);
+        if (!isNaN(minutes) && minutes > 0) {
+            timeLeft = minutes * 60;
+            updateTimerDisplay();
+
+            document.getElementById('event').style.display = 'none';
+            document.getElementById('centerTimer').style.display = 'block';
+
+            startTimer();
+            showGirlAndTentacles();
+        } else {
+            alert("Stop!");
+        }
+    });
+
+    const fishImages = ['fish.svg', 'fish.svg', 'fish.svg', 'fish2.svg'];
+
+    function spawnFish() {
+        const numFish = Math.floor(Math.random() * 3) + 1; // fish settings
+
+        for (let i = 0; i < numFish; i++) {
+            const fish = document.createElement('img');
+            fish.src = fishImages[Math.floor(Math.random() * fishImages.length)];
+            fish.classList.add('fish');
+
+            const yPos = Math.random() * window.innerHeight * 0.6 + window.innerHeight * 0.2;
+            fish.style.setProperty('--y', `${yPos}px`);
+
+            const wave = Math.floor(Math.random() * 20) + 5;
+            fish.style.setProperty('--wave', `${wave}px`);
+
+            const size = Math.floor(Math.random() * 80) + 40;
+            fish.style.width = `${size}px`;
+
+            const duration = Math.random() * 10 + 8;
+            fish.style.animationDuration = `${duration}s`;
+
+            if (Math.random() < 0.3) {
+                fish.style.transform = 'scaleX(-1)';
+                fish.style.animationName = 'swimReverse';
+            }
+
+            document.getElementById('fish-container').appendChild(fish);
+            setTimeout(() => fish.remove(), duration * 1000);
+        }
+    }
+
+    const style = document.createElement('style');
+    style.innerHTML = ``;
+    document.head.appendChild(style);
+
+    setInterval(spawnFish, Math.random() * 3000 + 2000);
+</script>
+
+</body>
+</html>
