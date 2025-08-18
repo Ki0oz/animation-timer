@@ -11,6 +11,13 @@
     --blending: hard-light;
 }
 
+@font-face {
+    font-family: 'Poppins';
+    src: url('../fonts/Poppins-Medium.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -21,14 +28,14 @@
     color: #fff;
     background: transparent;
     border: none;
-    font-family: Poppins;
+    font-family: Poppins, sans-serif;
 }
 
 
 .left-button {
     position: fixed;
     top: 20px;
-    left: 20px;
+    right: 20px;
     padding: 3px 16px 4px 16px;
     background: none;
     color: white;
@@ -154,7 +161,7 @@
 
 #logo{
     position: fixed;
-    right: 40px;
+    left: 40px;
     top: 40px;
     width: 140px;
     z-index: 2;
@@ -355,7 +362,7 @@
         transition: all 0.3s ease-out;
     }
 
-    .tentacle.left1 { width: 18%; left: 20%; bottom: -20px; }
+    .tentacle.left1 { width: 19%; left: 20%; bottom: -50px; }
     .tentacle.left2 { width: 11%; left: 27%; z-index: 1;bottom: -50px; }
     .tentacle.left3 { width: 9%; left: 24%;  bottom: -150px; }
     .tentacle.left4 { width: 19%; left: 8%; bottom: -190px; }
