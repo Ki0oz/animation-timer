@@ -1,182 +1,227 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="de">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Test Video</title>
+    <meta charset="UTF-8">
     <link rel="stylesheet" href="css/styles.css" />
-
+    <title>Heart Fish Animation</title>
 
 </head>
 <body>
 
-<!-- gradient -->
-<div class="gradient-bg">
-    <svg viewBox="0 0 100vw 100vw" xmlns="http://www.w3.org/2000/svg" class="noiseBg">
-        <filter id="noiseFilterBg">
-            <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)" />
+<div class="heart">
+    <svg viewBox="0 0 800 800" id="heart">
+        <path
+                d="M767.895588,102.255672 L767.995588,102.255672 C785.447786,102.255672 799.595588,116.403474 799.595588,133.855672 L799.595588,338.655672 C799.595588,355.933348 785.729327,369.972385 768.518152,370.251438 L767.895588,370.255672 C750.44339,370.255672 736.295588,356.10787 736.295588,338.655672 L736.295588,133.855672 C736.295588,116.403474 750.44339,102.255672 767.895588,102.255672 Z M522.495588,70.7556718 L522.595588,70.7556718 C540.047786,70.7556718 554.195588,84.9034737 554.195588,102.355672 L554.195588,331.655672 C554.195588,348.933348 540.329327,362.972385 523.118152,363.251438 L522.495588,363.255672 C505.04339,363.255672 490.895588,349.10787 490.895588,331.655672 L490.895588,102.355672 C490.895588,84.9034737 505.04339,70.7556718 522.495588,70.7556718 Z M522.495588,402.555672 L522.595588,402.555672 C540.047786,402.555672 554.195588,416.703474 554.195588,434.155672 L554.195588,596.955672 C554.195588,614.233348 540.329327,628.272385 523.118152,628.551438 L522.495588,628.555672 C505.04339,628.555672 490.895588,614.40787 490.895588,596.955672 L490.895588,434.155672 C490.895588,416.703474 505.04339,402.555672 522.495588,402.555672 Z M154.395588,0.455671835 L154.495588,0.455671835 C171.947786,0.455671835 186.095588,14.6034737 186.095588,32.0556718 L186.095588,280.455672 C186.095588,297.733348 172.229327,311.772385 155.018152,312.051438 L154.395588,312.055672 C136.94339,312.055672 122.795588,297.90787 122.795588,280.455672 L122.795588,32.0556718 C122.795588,14.6034737 136.94339,0.455671835 154.395588,0.455671835 Z M31.6955878,102.255672 L31.7955878,102.255672 C49.2477859,102.255672 63.3955878,116.403474 63.3955878,133.855672 L63.3955878,338.655672 C63.3955878,355.933348 49.5293272,369.972385 32.3181516,370.251438 L31.6955878,370.255672 C14.2433897,370.255672 0.0955878129,356.10787 0.0955878129,338.655672 L0.0955878129,133.855672 C0.0955878129,116.403474 14.2433897,102.255672 31.6955878,102.255672 Z M277.095588,69.2556718 L277.195588,69.2556718 C294.647786,69.2556718 308.795588,83.4034737 308.795588,100.855672 L308.795588,217.155672 C308.795588,234.433348 294.929327,248.472385 277.718152,248.751438 L277.095588,248.755672 C259.64339,248.755672 245.495588,234.60787 245.495588,217.155672 L245.495588,100.855672 C245.495588,83.4034737 259.64339,69.2556718 277.095588,69.2556718 Z M277.095588,287.955672 L277.195588,287.955672 C294.647786,287.955672 308.795588,302.103474 308.795588,319.555672 L308.795588,597.355672 C308.795588,614.633348 294.929327,628.672385 277.718152,628.951438 L277.095588,628.955672 C259.64339,628.955672 245.495588,614.80787 245.495588,597.355672 L245.495588,319.555672 C245.495588,302.103474 259.64339,287.955672 277.095588,287.955672 Z M154.395588,350.955672 L154.495588,350.955672 C171.947786,350.955672 186.095588,365.103474 186.095588,382.555672 L186.095588,472.855672 C186.095588,490.133348 172.229327,504.172385 155.018152,504.451438 L154.395588,504.455672 C136.94339,504.455672 122.795588,490.30787 122.795588,472.855672 L122.795588,382.555672 C122.795588,365.103474 136.94339,350.955672 154.395588,350.955672 Z M399.795588,146.255672 L399.895588,146.255672 C417.347786,146.255672 431.495588,160.403474 431.495588,177.855672 L431.495588,390.655672 C431.495588,407.933348 417.629327,421.972385 400.418152,422.251438 L399.795588,422.255672 C382.34339,422.255672 368.195588,408.10787 368.195588,390.655672 L368.195588,177.855672 C368.195588,160.403474 382.34339,146.255672 399.795588,146.255672 Z M399.795588,461.155672 L399.895588,461.155672 C417.347786,461.155672 431.495588,475.303474 431.495588,492.755672 L431.495588,558.055672 C431.495588,575.333348 417.629327,589.372385 400.418152,589.651438 L399.795588,589.655672 C382.34339,589.655672 368.195588,575.50787 368.195588,558.055672 L368.195588,492.755672 C368.195588,475.303474 382.34339,461.155672 399.795588,461.155672 Z M399.795588,628.455672 L399.895588,628.455672 C417.347786,628.455672 431.495588,642.603474 431.495588,660.055672 L431.495588,729.855672 C431.495588,747.133348 417.629327,761.172385 400.418152,761.451438 L399.795588,761.455672 C382.34339,761.455672 368.195588,747.30787 368.195588,729.855672 L368.195588,660.055672 C368.195588,642.603474 382.34339,628.455672 399.795588,628.455672 Z M645.195588,0.455671835 L645.295588,0.455671835 C662.747786,0.455671835 676.895588,14.6034737 676.895588,32.0556718 L676.895588,93.3556718 C676.895588,110.633348 663.029327,124.672385 645.818152,124.951438 L645.195588,124.955672 C627.74339,124.955672 613.595588,110.80787 613.595588,93.3556718 L613.595588,32.0556718 C613.595588,14.6034737 627.74339,0.455671835 645.195588,0.455671835 Z M645.195588,163.955672 L645.295588,163.955672 C662.747786,163.955672 676.895588,178.103474 676.895588,195.555672 L676.895588,472.855672 C676.895588,490.133348 663.029327,504.172385 645.818152,504.451438 L645.195588,504.455672 C627.74339,504.455672 613.595588,490.30787 613.595588,472.855672 L613.595588,195.555672 C613.595588,178.103474 627.74339,163.955672 645.195588,163.955672 Z"
+                fill="#gradHeart" stroke-width="4"/>
     </svg>
+</div>
 
-    <svg xmlns="http://www.w3.org/2000/svg" class="svgBlur">
-        <defs>
-            <filter id="goo">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                <feColorMatrix
-                        in="blur"
-                        mode="matrix"
-                        values="1 0 0 0 0
+<div id="fish-container"></div>
+<div id="bubble-container"></div>
+<div id="tentacle-container"></div>
+
+<div class="container" id="section-text">
+
+    <div class="gradient-bg">
+
+        <img id="logo" src="logo.svg" alt="logo">
+
+        <div class="gradient-text">
+            <h1>Ahoi Piraten!</h1>
+            <p>Der Schatz ruft! Segel hoch, <br> Mut an Bord – und auf ins Abenteuer!</p>
+            <button class="button-main">Test</button>
+        </div>
+        <div class="gradient-map"><img src="map_new.png" alt=""></div>
+
+        <svg viewBox="0 0 100vw 100vw" xmlns="http://www.w3.org/2000/svg" class="noiseBg">
+            <filter id="noiseFilterBg">
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch" />
+            </filter>
+            <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)" />
+        </svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="svgBlur">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                    <feColorMatrix
+                            in="blur"
+                            mode="matrix"
+                            values="1 0 0 0 0
                             0 1 0 0 0
                             0 0 1 0 0
                             0 0 0 18 -8"
-                        result="goo"
-                />
-                <feBlend in="SourceGraphic" in2="goo" />
-            </filter>
-        </defs>
-    </svg>
+                            result="goo"
+                    />
+                    <feBlend in="SourceGraphic" in2="goo" />
+                </filter>
+            </defs>
+        </svg>
 
-    <!-- background -->
-    <div class="gradients-container">
-        <div class="g1"></div>
-        <div class="g2"></div>
-        <div class="g3"></div>
-        <div class="g4"></div>
-        <div class="g5"></div>
-        <div class="interactive"></div>
-    </div>
 
-    <!-- logo -->
-    <img id="logo" src="logo.svg" alt="logo">
-    
-    <div class="wrapper">
-        <img id="event" src="event.svg" alt="event">
+        <div class="gradients-container">
+            <div class="g1"></div>
+            <div class="g2"></div>
+            <div class="g3"></div>
+            <div class="g4"></div>
+            <div class="g5"></div>
+            <div class="interactive"></div>
+        </div>
+
     </div>
 </div>
 
-<!-- timer -->
-<div id="centerTimer" class="hidden">00:00</div>
+<div class="container" id="section-pulse">
+<!--    <div class="gradient-map"><img src="map_2.png" alt=""></div>-->
 
-<!-- girl -->
-<img id="girl" src="girl_test.png" alt="girl" class="girl">
+    <div class="pulse-item">
+        <h2>Perbily ship</h2>
+        <p id="pulse-text">Wir haben die dunklen Stürme überstanden, die wilden Wellen gebrochen und die fernen Küsten erreicht. Jeder Schritt auf unserem Weg war ein Kampf, doch wir haben nie aufgegeben. Unsere Herzen schlagen im gleichen Takt wie die Trommel des Abenteuers. Nun ruft uns der nächste Horizont, voller Geheimnisse und Schätze, aber auch voller Prüfungen. Doch wir sind bereit – vereint, mutig und frei. Denn unsere größte Beute ist nicht nur Gold, sondern die Freiheit der endlosen Meere!</p>
+    </div>
 
-<!-- tent left -->
-<img id="tentacleLeft1" src="tent_1.png" class="tentacle left1">
-<img id="tentacleLeft2" src="tent_b_2.png" class="tentacle left2">
-<img id="tentacleLeft3" src="tent_3.png" class="tentacle left3">
-<img id="tentacleLeft4" src="tent_b_1.png" class="tentacle left4">
-<img id="tentacleLeft5" src="tent_5.png" class="tentacle left5">
+</div>
 
-<!-- tent right -->
-<img id="tentacleRight1" src="tent_6.png" class="tentacle right1">
-<img id="tentacleRight2" src="tent_b_3.png" class="tentacle right2">
-<img id="tentacleRight3" src="tent_4.png" class="tentacle right3">
-<img id="tentacleRight4" src="tent_2.png" class="tentacle right4">
-<img id="tentacleRight5" src="tent_b_2.png" class="tentacle right5">
+<div class="container" id="section-wave">
+    <div id="wave-overlay"></div>
 
-<!-- fisch -->
-<div id="fish-container"></div>
+</div>
+<div class="container" id="section-fish">fish</div>
+<div class="container" id="section-bubbles">Beer</div>
+<div class="container" id="section-octopus">Tentacles</div>
+<div class="container" id="section-end">End</div>
 
-<!-- button-->
-<button class="left-button" id="playFullscreen">⏱</button>
-
-
+<script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
 <script>
-    let countdown;
-    let timeLeft = 0;
+    const heartPath = document.querySelector('#heart path');
+    const heart = document.querySelector('#heart');
+    const fishContainer = document.getElementById('fish-container');
+    const bubbleContainer = document.getElementById('bubble-container');
+    const tentacleContainer = document.getElementById('tentacle-container');
 
-    function updateTimerDisplay() {
-        const minutes = Math.floor(timeLeft / 60);
-        const seconds = timeLeft % 60;
-        document.getElementById('centerTimer').textContent =
-            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    }
 
-    function startTimer() {
-        clearInterval(countdown);
-        countdown = setInterval(() => {
-            if (timeLeft > 0) {
-                timeLeft--;
-                updateTimerDisplay();
-            } else {
-                clearInterval(countdown);
-                document.getElementById('event').style.display = 'block';
-                document.getElementById('centerTimer').style.display = 'none';
-                hideGirlAndTentacles();
-            }
-        }, 1000);
-    }
+    let pulseAnimation = anime({
+        targets: heart,
+        scale: [
+            { value: 1.4, duration: 600, easing: 'easeInOutQuad' },
+            { value: 1, duration: 800, easing: 'easeInOutQuad' }
+        ],
+        loop: true,
+        autoplay: false
+    });
 
-    function showGirlAndTentacles() {
-        document.getElementById('girl').classList.add('show');
-        for (let i = 1; i <= 5; i++) {
-            document.getElementById(`tentacleLeft${i}`).classList.add('show');
-            document.getElementById(`tentacleRight${i}`).classList.add('show');
-        }
-    }
 
-    function hideGirlAndTentacles() {
-        document.getElementById('girl').classList.remove('show');
-        for (let i = 1; i <= 5; i++) {
-            document.getElementById(`tentacleLeft${i}`).classList.remove('show');
-            document.getElementById(`tentacleRight${i}`).classList.remove('show');
-        }
-    }
 
-    document.getElementById('playFullscreen').addEventListener('click', () => {
-        const input = prompt("Test Time:", "5");
-        const minutes = parseInt(input);
-        if (!isNaN(minutes) && minutes > 0) {
-            timeLeft = minutes * 60;
-            updateTimerDisplay();
+    heart.style.opacity = 0;
+    heart.style.pointerEvents = 'none';
 
-            document.getElementById('event').style.display = 'none';
-            document.getElementById('centerTimer').style.display = 'block';
+    const sectionPulse = document.getElementById('section-pulse');
+    const sectionPulseTop = sectionPulse.offsetTop;
 
-            startTimer();
-            showGirlAndTentacles();
+    const buffer = 0.3;
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        const sectionPulseTop = sectionPulse.offsetTop;
+        const sectionWaveTop = document.getElementById('section-wave').offsetTop;
+
+        if(scrollY + window.innerHeight * buffer >= sectionPulseTop &&
+            scrollY + window.innerHeight * 0.1 < sectionWaveTop){
+            heart.style.transition = 'opacity 0.5s';
+            heart.style.opacity = 1;
+            heart.style.pointerEvents = 'auto';
+            heartPath.setAttribute('fill','#E51D3A');
+            pulseAnimation.play();
         } else {
-            alert("Stop!");
+            heart.style.transition = 'opacity 0.5s';
+            heart.style.opacity = 0;
+            heart.style.pointerEvents = 'none';
+            pulseAnimation.pause();
+            heartPath.setAttribute('fill','#2A2C2E');
         }
     });
 
-    const fishImages = ['fish.svg', 'fish.svg', 'fish.svg', 'fish2.svg'];
 
-    function spawnFish() {
-        const numFish = Math.floor(Math.random() * 2) + 1;
-
-        for (let i = 0; i < numFish; i++) {
-            const fish = document.createElement('img');
-            fish.src = fishImages[Math.floor(Math.random() * fishImages.length)];
-            fish.classList.add('fish');
-
-            const yPos = Math.random() * window.innerHeight * 0.6 + window.innerHeight * 0.2;
-            fish.style.setProperty('--y', `${yPos}px`);
-
-            const wave = Math.floor(Math.random() * 15) + 5;
-            fish.style.setProperty('--wave', `${wave}px`);
-
-            const size = Math.floor(Math.random() * 80) + 40;
-            fish.style.width = `${size}px`;
-
-            const duration = Math.random() * 30 + 8;
-            fish.style.setProperty('--duration', `${duration}s`);
-
-            if (Math.random() < 0.3) {
-                fish.style.setProperty('--flip', '-1');
-                fish.style.animationDirection = 'reverse';
-            } else {
-                fish.style.setProperty('--flip', '1');
-            }
-
-            document.getElementById('fish-container').appendChild(fish);
-            setTimeout(() => fish.remove(), duration * 1000);
-        }
+    function observeSection(section,onEnter,onLeave){
+        const observer = new IntersectionObserver(entries=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting) onEnter();
+                else onLeave();
+            });
+        }, {threshold:0.7});
+        observer.observe(section);
     }
 
-    setInterval(spawnFish, Math.random() * 2000 + 5000);
 </script>
+
+
+
+<script type="module">
+    import { animate, createTimeline, stagger, text, utils } from "https://esm.sh/animejs@4.1.1";
+
+    const coords = [];
+    const pulseTextSelector = '#pulse-text';
+
+    let split;
+
+    const splitAndAnimate = () => {
+        split = text.split(pulseTextSelector, { lines: true });
+
+
+
+        split.addEffect(split => {
+            split.words.forEach(($el,i)=>{
+                const c = coords[i];
+                if(c) utils.set($el, {x:c.x, y:c.y});
+                $el.addEventListener('pointerenter', () => {
+                    animate($el, { x: utils.random(-10,10), y: utils.random(-10,10) });
+                });
+            });
+            return () => { split.words.forEach((w,i)=>coords[i]={x:utils.get(w,'x'), y:utils.get(w,'y')}); };
+        });
+    };
+
+    splitAndAnimate();
+
+    const waveOverlay = document.getElementById('wave-overlay');
+    const sectionWave = document.getElementById('section-wave');
+
+    let waveActive = false;
+
+    const observerWave = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                if(!waveActive){
+                    anime({
+                        targets: waveOverlay,
+                        height: '100%',
+                        easing: 'easeInOutSine',
+                        duration: 1500
+                    });
+                    waveActive = true;
+                }
+            } else {
+                const scrollY = window.scrollY || window.pageYOffset;
+                const sectionTop = sectionWave.offsetTop;
+                if(scrollY < sectionTop){
+                    anime({
+                        targets: waveOverlay,
+                        height: '0%',
+                        easing: 'easeInOutSine',
+                        duration: 1500
+                    });
+                    waveActive = false;
+                }
+            }
+        });
+    }, { threshold: 0.5 });
+
+    observerWave.observe(sectionWave);
+
+
+</script>
+
+
 
 </body>
 </html>

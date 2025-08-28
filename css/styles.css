@@ -1,65 +1,52 @@
 :root {
     --color-bg1: rgb(255, 255, 255);
     --color-bg2: rgb(255, 255, 255);
-    --color1: 244, 208, 63;
-    --color2: 214, 138, 16;
-    --color3: 154, 28, 104;
-    --color4: 154, 28, 104;
-    --color5: 241, 196, 15;
+    --color4: 230, 28, 62;
+    --color5: 200, 44, 105;
     --color-interactive: 154, 28, 104;
     --circle-size: 150%;
     --blending: hard-light;
 }
 
-@font-face {
-    font-family: 'Poppins';
-    src: url('../fonts/Poppins-Medium.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-}
 
-* {
-    margin: 0;
-    padding: 0;
-    outline: none;
-    list-style: none;
-    text-decoration: none;
-    box-sizing: border-box;
-    color: #fff;
-    background: transparent;
-    border: none;
-    font-family: Poppins, sans-serif;
-}
-
-
-.left-button {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 3px 16px 4px 16px;
-    background: none;
-    color: white;
-    border: 2px solid white;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 30px;
-    z-index: 1000;
-    opacity: 0.05;
-    transition: 0.3s;
-}
-
-.left-button:hover {
-    opacity: 0.8;
-}
 
 .gradient-bg {
     width: 100vw;
     height: 100vh;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(40deg, var(--color-bg1), var(--color-bg2));
     top: 0;
     left: 0;
+}
+
+.gradient-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(150px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    pointer-events: none;
+    z-index: 25;
+
+
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: cover;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    mask-repeat: no-repeat;
+    mask-size: cover;
+}
+
+.gradient-bg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(to bottom, rgba(42,44,46,0) 0%, rgba(42,44,46,1) 100%);
+    pointer-events: none;
+    z-index: 10;
 }
 
 .gradient-bg .svgBlur {
@@ -81,51 +68,46 @@
     filter: url(#goo) blur(40px);
     width: 100%;
     height: 100%;
+    opacity: 0.8;
+}
+
+.g1, .g2, .g3, .g4, .g5, .interactive {
+    position: absolute;
+    mix-blend-mode: var(--blending);
 }
 
 .g1 {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color1), 0.8) 0, rgba(var(--color1), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: var(--circle-size);
     height: var(--circle-size);
     top: calc(50% - var(--circle-size) / 2);
     left: calc(50% - var(--circle-size) / 2);
     transform-origin: center center;
     animation: moveVertical 30s ease infinite;
-    opacity: 1;
 }
 
 .g2 {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color2), 0.8) 0, rgba(var(--color2), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: var(--circle-size);
     height: var(--circle-size);
     top: calc(50% - var(--circle-size) / 2);
     left: calc(50% - var(--circle-size) / 2);
     transform-origin: calc(50% - 1000px);
     animation: moveInCircle 20s reverse infinite;
-    opacity: 1;
 }
 
 .g3 {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color3), 0.8) 0, rgba(var(--color3), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: var(--circle-size);
     height: var(--circle-size);
     top: calc(50% - var(--circle-size) / 2 + 200px);
     left: calc(20% - var(--circle-size) / 2 - 500px);
     transform-origin: calc(50% + 1000px);
     animation: moveInCircle 20s linear infinite;
-    opacity: 1;
 }
 
 .g4 {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color4), 0.8) 0, rgba(var(--color4), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: var(--circle-size);
     height: var(--circle-size);
     top: calc(50% - var(--circle-size) / 2);
@@ -136,22 +118,17 @@
 }
 
 .g5 {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color5), 0.8) 0, rgba(var(--color5), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: calc(var(--circle-size) * 2);
     height: calc(var(--circle-size) * 2);
     top: calc(50% - var(--circle-size));
     left: calc(50% - var(--circle-size));
     transform-origin: calc(50% - 800px) calc(50% + 200px);
     animation: moveInCircle 10s ease infinite;
-    opacity: 1;
 }
 
 .interactive {
-    position: absolute;
     background: radial-gradient(circle at center, rgba(var(--color-interactive), 0.8) 0, rgba(var(--color-interactive), 0) 50%) no-repeat;
-    mix-blend-mode: var(--blending);
     width: 100%;
     height: 100%;
     top: -50%;
@@ -164,115 +141,7 @@
     left: 40px;
     top: 40px;
     width: 140px;
-    z-index: 2;
-}
-
-.wrapper {
-    position: absolute;
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    top: 0;
-    align-items: center;
-    justify-content: center;
-    z-index: 4;
-    margin: 0 auto;
-}
-
-#centerTimer {
-    position: absolute;
-    top: 30%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 48px;
-    font-weight: bold;
-    color: white;
-    display: none;
-    z-index: 1000;
-}
-
-
-.girl {
-    position: fixed;
-    bottom: -300px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 20%;
-    opacity: 0;
-    z-index: 5;
-    transition: bottom 1s ease, opacity 1s ease;
-
-}
-
-.girl.show {
-    bottom: -10px;
-    opacity: 1;
-    animation: swayGirl 12s ease-in-out infinite;
-}
-
-.tentacle {
-    position: fixed;
-    bottom: -300px;
-    width: 150px;
-    opacity: 0;
-    transition: bottom 1.2s ease, opacity 1.2s ease;
-}
-
-.tentacle.show {
-    bottom: 0;
-    opacity: 1;
-    animation: sway 3s ease-in-out infinite;
-}
-
-.tentacle.left1 { width: 10%; left: 35%; z-index: 2; bottom: -20px; }
-.tentacle.left2 { width: 8%; left: 37%; z-index: 2; bottom: -50px; }
-.tentacle.left3 { width: 7%; left: 34%; z-index: 3; bottom: -90px; }
-.tentacle.left4 { width: 13%; left: 16%; z-index: 2; bottom: -190px; }
-.tentacle.left5 { width: 13%; left: 23%; z-index: 2; bottom: -90px; }
-
-.tentacle.right1 { width: 7%; right: 36%; z-index: 2; bottom: -30px; }
-.tentacle.right2 { width: 15%; right: 31%; z-index: 2; bottom: -130px; }
-.tentacle.right3 { width: 17%; right: 14%; z-index: 2; bottom: -30px; }
-.tentacle.right4 { width: 10%; right: 28%; z-index: 2; bottom: -30px; }
-.tentacle.right5 { width: 9%; right: 28%; z-index: 1; bottom: -60px; }
-
-
-.tentacle.left1.show { animation: tentacleMove 10s ease-in-out infinite; }
-.tentacle.left2.show { animation: tentacleMove 12s ease-in-out infinite; }
-.tentacle.left3.show { animation: tentacleMove 11s ease-in-out infinite; }
-.tentacle.left4.show { animation: tentacleMove 13s ease-in-out infinite; }
-.tentacle.left5.show { animation: tentacleMove 14s ease-in-out infinite; }
-
-.tentacle.right1.show { animation: tentacleMove 10s ease-in-out infinite reverse; }
-.tentacle.right2.show { animation: tentacleMove 12s ease-in-out infinite reverse; }
-.tentacle.right3.show { animation: tentacleMove 11s ease-in-out infinite reverse; }
-.tentacle.right4.show { animation: tentacleMove 13s ease-in-out infinite reverse; }
-.tentacle.right5.show { animation: tentacleMove 14s ease-in-out infinite reverse; }
-
-
-#fish-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.fish {
-    position: absolute;
-    z-index: 0;
-    top: 0;
-    left: 0;
-    transform: scaleX(var(--flip, 1));
-    animation: swim var(--duration, 10s) linear forwards;
-}
-
-@keyframes gradient {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    z-index: 35;
 }
 
 @keyframes moveInCircle {
@@ -293,106 +162,136 @@
     100% { transform: translateX(-50%) translateY(-10%); }
 }
 
-@keyframes swayGirl {
-    0% { transform: translateX(-50%) translateY(0px) rotate(0deg); }
-    20% { transform: translateX(-52%) translateY(-3px) rotate(2deg); }
-    40% { transform: translateX(-48%) translateY(2px) rotate(-2deg); }
-    60% { transform: translateX(-50%) translateY(-2px) rotate(1deg); }
-    80% { transform: translateX(-51%) translateY(1px) rotate(-1deg); }
-    100% { transform: translateX(-50%) translateY(0px) rotate(0deg); }
-}
+.gradient-text{
+    position: relative;
+    z-index: 30;
+    color: #fff;
+    text-align: left;
+    top: 35%;
+    left: 5%;
+    padding: 40px;
 
-@keyframes tentacleMove {
-    0% { transform: translate(0px, 0px) rotate(0deg); }
-    20% { transform: translate(5px, -10px) rotate(3deg); }
-    40% { transform: translate(-8px, 5px) rotate(-2deg); }
-    60% { transform: translate(10px, 8px) rotate(1deg); }
-    80% { transform: translate(-5px, -5px) rotate(-3deg); }
-    100% { transform: translate(0px, 0px) rotate(0deg); }
-}
-
-@keyframes swim {
-    0%   { transform: translateX(-150px) translateY(var(--y)) rotate(0deg) scaleX(var(--flip,1)); }
-    25%  { transform: translateX(25vw)   translateY(calc(var(--y) + var(--wave))) rotate(2deg)  scaleX(var(--flip,1)); }
-    50%  { transform: translateX(50vw)   translateY(calc(var(--y) - var(--wave))) rotate(-2deg) scaleX(var(--flip,1)); }
-    75%  { transform: translateX(75vw)   translateY(calc(var(--y) + var(--wave))) rotate(2deg)  scaleX(var(--flip,1)); }
-    100% { transform: translateX(110vw)  translateY(var(--y)) rotate(0deg) scaleX(var(--flip,1)); }
-}
-
-@media(max-width: 3000px){
-
-    .tentacle.left1 { bottom: -50px; }
-    .tentacle.left2 { bottom: -90px; }
-    .tentacle.left3 { bottom: -120px; }
-    .tentacle.left4 { bottom: -260px; }
-    .tentacle.left5 { bottom: -150px; }
-
-    .tentacle.right1 { bottom: -110px; }
-    .tentacle.right2 { bottom: -280px; }
-    .tentacle.right3 { bottom: -30px; }
-    .tentacle.right4 { bottom: -30px; }
-    .tentacle.right5 { bottom: -140px; }
-
-}
-
-@media(max-width: 1920px){
-
-    .girl {
-        width: 30%;
-        transition: all 0.3s ease-out;
+    h1{
+        margin: 0;
     }
 
-    .tentacle.left1 { width: 14%; left: 30%; bottom: -20px; }
-    .tentacle.left2 { width: 10%; left: 30%; bottom: -50px; }
-    .tentacle.left3 { width: 9%; left: 33%;  bottom: -150px; }
-    .tentacle.left4 { width: 15%; left: 11%; bottom: -190px; }
-    .tentacle.left5 { width: 15%; left: 17%;  bottom: -90px; }
-
-    .tentacle.right1 { width: 9%; right: 31%; bottom: -30px; }
-    .tentacle.right2 { width: 14%; right: 30%; bottom: -130px; }
-    .tentacle.right3 { width: 22%; right: 10%; bottom: -30px; }
-    .tentacle.right4 { width: 13%; right: 24%; bottom: -30px; }
-    .tentacle.right5 { width: 9%; right: 28%; bottom: -60px; }
-}
-
-@media(max-width: 1280px){
-
-    .girl {
-        width: 40%;
-        transition: all 0.3s ease-out;
+    p{
+        font-size: 18px;
     }
 
-    .tentacle.left1 { width: 19%; left: 20%; bottom: -50px; }
-    .tentacle.left2 { width: 11%; left: 27%; z-index: 1;bottom: -50px; }
-    .tentacle.left3 { width: 9%; left: 24%;  bottom: -150px; }
-    .tentacle.left4 { width: 19%; left: 8%; bottom: -190px; }
-    .tentacle.left5 { width: 18%; left: 6%;  bottom: -90px; }
+    .button-main{
+        margin-top: 40px;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 90px;
+        color: #E51D3A;
+        font-size: 18px;
 
-    .tentacle.right1 { width: 12%; right: 26%; bottom: -30px; }
-    .tentacle.right2 { width: 15%; right: 8%; bottom: -130px; }
-    .tentacle.right3 { width: 25%; right: 6%; bottom: -30px; }
-    .tentacle.right4 { width: 16%; right: 19%; z-index: 3; bottom: -30px; }
-    .tentacle.right5 { width: 9%; right: 29%; z-index: 2; bottom: -60px; }
-}
-
-@media(max-width: 768px){
-
-    .girl {
-        width: 60%;
-        transition: all 0.3s ease-out;
+        &:hover{
+            opacity: 0.85;
+        }
     }
-
-    .tentacle.left1 { width: 30%; left: 16%; bottom: -20px; }
-    .tentacle.left2 { width: 20%; left: 18%; z-index: 1;bottom: -50px; }
-    .tentacle.left3 { width: 14%; left: 22%;  bottom: -150px; }
-    .tentacle.left4 { width: 25%; left: 1%; bottom: -150px; }
-    .tentacle.left5 { width: 27%; left: 1%;  bottom: -90px; }
-
-    .tentacle.right1 { width: 20%; right: 15%; bottom: -30px; }
-    .tentacle.right2 { width: 20%; right: 2%; bottom: -100px; }
-    .tentacle.right3 { width: 41%; right: 2%; bottom: -30px; }
-    .tentacle.right4 { width: 24%; right: 7%; z-index: 3; bottom: -30px; }
-    .tentacle.right5 { width: 13%; right: 22%; z-index: 2; bottom: -60px; }
 }
+
+.gradient-map{
+    position: relative;
+    z-index: 25;
+    opacity: 0.4;
+    float: right;
+    bottom: 27%;
+
+    img{
+        width: 100%;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    min-height: 700vh;
+    background: #2A2C2E;
+    overflow-x: hidden;
+    color: white;
+}
+
+.heart {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+#heart {
+    position: fixed;
+    top: 45%;
+    width: 300px;
+    height: 300px;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+}
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 2em;
+}
+
+#section-pulse {
+    position: relative;
+    min-height: 100vh;
+
+
+    &:before{
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("../map_2.png");
+        background-size: 70%;
+        opacity: 0.4;
+        background-repeat: no-repeat;
+        background-position-x: right;
+        background-position-y: bottom;
+    }
+}
+
+#section-pulse .gradient-map {
+    position: relative;
+    z-index: 25;
+    opacity: 0.4;
+    top: 28%;
+
+    img{
+    }
+}
+
+.pulse-item{
+    position: relative;
+    width: 30%;
+    padding: 40px;
+    left: 4%;
+    text-align: left;
+
+    h2{
+       color: #E51D3A;
+    }
+}
+
+#wave-overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: #E51D3A;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+
+
 
 
