@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirat Timer</title>
+    <link rel="stylesheet" href="css/timer.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2A2C2E;
+        }
+
+        .first-main svg {
+            width: 420px;
+            height: 400px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .heart-element {
+            transform-origin: center;
+            transition: transform 0.3s ease;
+            fill: url(#gradHeart);
+            opacity: 0;
+        }
+
+        .heart-element:hover {
+            transform: scale(1.05);
+        }
+
+        .map-line {
+            position: fixed;
+        }
+
+        #map {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .visible-dash {
+            fill: none;
+            stroke: #ffd;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 20 20;
+            opacity: 1;
+        }
+
+        .reveal-line {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<div class="main">
+
+    <div id="timer-btn-container">
+        <button id="set-timer-btn"></button>
+    </div>
+
+    <div id="timer-center-container">
+        <div id="countdown"></div>
+    </div>
+
+
+    <div id="floating-container"></div>
+
+    <div class="gradient-bg">
+
+        <img id="logo" src="logo.svg" alt="logo">
+
+        <svg viewBox="0 0 100vw 100vw" xmlns="http://www.w3.org/2000/svg" class="noiseBg">
+            <filter id="noiseFilterBg">
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch"/>
+            </filter>
+            <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)"/>
+        </svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="svgBlur">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+                    <feColorMatrix
+                            in="blur"
+                            mode="matrix"
+                            values="1 0 0 0 0
+                            0 1 0 0 0
+                            0 0 1 0 0
+                            0 0 0 18 -8"
+                            result="goo"
+                    />
+                    <feBlend in="SourceGraphic" in2="goo"/>
+                </filter>
+            </defs>
+        </svg>
+
+
+        <div class="gradients-container">
+            <div class="g1"></div>
+            <div class="g2"></div>
+            <div class="g3"></div>
+            <div class="g4"></div>
+            <div class="g5"></div>
+            <div class="interactive"></div>
+        </div>
+
+
+    </div>
+
+    <div class="map-line">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+
+    <section class="first-main">
+
+        <svg viewBox="0 0 800 800">
+            <defs>
+                <linearGradient id="gradHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="100%" stop-color="#fff"/>
+                </linearGradient>
+            </defs>
+
+
+            <path class="heart-element"
+                  d="M767.895588,102.255672 L767.995588,102.255672 C785.447786,102.255672 799.595588,116.403474 799.595588,133.855672 L799.595588,338.655672 C799.595588,355.933348 785.729327,369.972385 768.518152,370.251438 L767.895588,370.255672 C750.44339,370.255672 736.295588,356.10787 736.295588,338.655672 L736.295588,133.855672 C736.295588,116.403474 750.44339,102.255672 767.895588,102.255672 Z"/>
+            <path class="heart-element"
+                  d="M522.495588,70.7556718 L522.595588,70.7556718 C540.047786,70.7556718 554.195588,84.9034737 554.195588,102.355672 L554.195588,331.655672 C554.195588,348.933348 540.329327,362.972385 523.118152,363.251438 L522.495588,363.255672 C505.04339,363.255672 490.895588,349.10787 490.895588,331.655672 L490.895588,102.355672 C490.895588,84.9034737 505.04339,70.7556718 522.495588,70.7556718 Z"/>
+            <path class="heart-element"
+                  d="M522.495588,402.555672 L522.595588,402.555672 C540.047786,402.555672 554.195588,416.703474 554.195588,434.155672 L554.195588,596.955672 C554.195588,614.233348 540.329327,628.272385 523.118152,628.551438 L522.495588,628.555672 C505.04339,628.555672 490.895588,614.40787 490.895588,596.955672 L490.895588,434.155672 C490.895588,416.703474 505.04339,402.555672 522.495588,402.555672 Z"/>
+            <path class="heart-element"
+                  d="M154.395588,0.455671835 L154.495588,0.455671835 C171.947786,0.455671835 186.095588,14.6034737 186.095588,32.0556718 L186.095588,280.455672 C186.095588,297.733348 172.229327,311.772385 155.018152,312.051438 L154.395588,312.055672 C136.94339,312.055672 122.795588,297.90787 122.795588,280.455672 L122.795588,32.0556718 C122.795588,14.6034737 136.94339,0.455671835 154.395588,0.455671835 Z"/>
+            <path class="heart-element"
+                  d="M31.6955878,102.255672 L31.7955878,102.255672 C49.2477859,102.255672 63.3955878,116.403474 63.3955878,133.855672 L63.3955878,338.655672 C63.3955878,355.933348 49.5293272,369.972385 32.3181516,370.251438 L31.6955878,370.255672 C14.2433897,370.255672 0.0955878129,356.10787 0.0955878129,338.655672 L0.0955878129,133.855672 C0.0955878129,116.403474 14.2433897,102.255672 31.6955878,102.255672 Z"/>
+            <path class="heart-element"
+                  d="M277.095588,69.2556718 L277.195588,69.2556718 C294.647786,69.2556718 308.795588,83.4034737 308.795588,100.855672 L308.795588,217.155672 C308.795588,234.433348 294.929327,248.472385 277.718152,248.751438 L277.095588,248.755672 C259.64339,248.755672 245.495588,234.60787 245.495588,217.155672 L245.495588,100.855672 C245.495588,83.4034737 259.64339,69.2556718 277.095588,69.2556718 Z"/>
+            <path class="heart-element"
+                  d="M277.095588,287.955672 L277.195588,287.955672 C294.647786,287.955672 308.795588,302.103474 308.795588,319.555672 L308.795588,597.355672 C308.795588,614.633348 294.929327,628.672385 277.718152,628.951438 L277.095588,628.955672 C259.64339,628.955672 245.495588,614.80787 245.495588,597.355672 L245.495588,319.555672 C245.495588,302.103474 259.64339,287.955672 277.095588,287.955672 Z"/>
+            <path class="heart-element"
+                  d="M154.395588,350.955672 L154.495588,350.955672 C171.947786,350.955672 186.095588,365.103474 186.095588,382.555672 L186.095588,472.855672 C186.095588,490.133348 172.229327,504.172385 155.018152,504.451438 L154.395588,504.455672 C136.94339,504.455672 122.795588,490.30787 122.795588,472.855672 L122.795588,382.555672 C122.795588,365.103474 136.94339,350.955672 154.395588,350.955672 Z"/>
+            <path class="heart-element"
+                  d="M399.795588,146.255672 L399.895588,146.255672 C417.347786,146.255672 431.495588,160.403474 431.495588,177.855672 L431.495588,390.655672 C431.495588,407.933348 417.629327,421.972385 400.418152,422.251438 L399.795588,422.255672 C382.34339,422.255672 368.195588,408.10787 368.195588,390.655672 L368.195588,177.855672 C368.195588,160.403474 382.34339,146.255672 399.795588,146.255672 Z"/>
+            <path class="heart-element"
+                  d="M399.795588,461.155672 L399.895588,461.155672 C417.347786,461.155672 431.495588,475.303474 431.495588,492.755672 L431.495588,558.055672 C431.495588,575.333348 417.629327,589.372385 400.418152,589.651438 L399.795588,589.655672 C382.34339,589.655672 368.195588,575.50787 368.195588,558.055672 L368.195588,492.755672 C368.195588,475.303474 382.34339,461.155672 399.795588,461.155672 Z"/>
+            <path class="heart-element"
+                  d="M399.795588,628.455672 L399.895588,628.455672 C417.347786,628.455672 431.495588,642.603474 431.495588,660.055672 L431.495588,729.855672 C431.495588,747.133348 417.629327,761.172385 400.418152,761.451438 L399.795588,761.455672 C382.34339,761.455672 368.195588,747.30787 368.195588,729.855672 L368.195588,660.055672 C368.195588,642.603474 382.34339,628.455672 399.795588,628.455672 Z"/>
+            <path class="heart-element"
+                  d="M645.195588,0.455671835 L645.295588,0.455671835 C662.747786,0.455671835 676.895588,14.6034737 676.895588,32.0556718 L676.895588,93.3556718 C676.895588,110.633348 663.029327,124.672385 645.818152,124.951438 L645.195588,124.955672 C627.74339,124.955672 613.595588,110.80787 613.595588,93.3556718 L613.595588,32.0556718 C613.595588,14.6034737 627.74339,0.455671835 645.195588,0.455671835 Z"/>
+            <path class="heart-element"
+                  d="M645.195588,163.955672 L645.295588,163.955672 C662.747786,163.955672 676.895588,178.103474 676.895588,195.555672 L676.895588,472.855672 C676.895588,490.133348 663.029327,504.172385 645.818152,504.451438 L645.195588,504.455672 C627.74339,504.455672 613.595588,490.30787 613.595588,472.855672 L613.595588,195.555672 C613.595588,178.103474 627.74339,163.955672 645.195588,163.955672 Z"/>
+        </svg>
+
+    </section>
+
+
+</div>
+
+
+<script>
+    const elements = document.querySelectorAll('.heart-element');
+    elements.forEach(el => {
+        anime({
+            targets: el,
+            opacity: [
+                {value: 1, duration: 1600},
+                {value: 0.1, duration: 1600}
+            ],
+            delay: Math.random() * 1500,
+            loop: true,
+            direction: 'alternate',
+            easing: 'easeInOutSine'
+        });
+    });
+
+    const btn = document.getElementById('set-timer-btn');
+    const btnContainer = document.getElementById('timer-btn-container');
+    const timerCenter = document.getElementById('timer-center-container');
+    const countdown = document.getElementById('countdown');
+    let timerInterval = null;
+
+    let floatingInterval = null;
+    let lineInterval = null;
+
+    btn.addEventListener('click', () => {
+        let minutes = parseInt(prompt("Set time:", "5"));
+        if (isNaN(minutes) || minutes <= 0) {
+            return;
+        }
+
+        btnContainer.style.display = 'none';
+        timerCenter.style.display = 'block';
+        let totalSeconds = minutes * 60;
+        updateCountdownDisplay(totalSeconds);
+
+        if (timerInterval) clearInterval(timerInterval);
+
+        startMapLines();
+        startFloatingItems();
+
+        timerInterval = setInterval(() => {
+            totalSeconds--;
+            if (totalSeconds < 0) {
+                clearInterval(timerInterval);
+
+                // Остановим анимацию и очистим объекты
+                stopFloatingItems();
+                stopMapLines();
+
+                setTimeout(() => {
+                    timerCenter.style.display = 'none';
+                    btnContainer.style.display = 'block';
+                }, 2000);
+                return;
+            }
+            updateCountdownDisplay(totalSeconds);
+        }, 1000);
+    });
+
+    function updateCountdownDisplay(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        countdown.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    const floatingContainer = document.getElementById('floating-container');
+    const words = ["Bamberg", "Köln", "Berlin", "Aye!", "Captain!", "Pirat", "HR", "Recruiting", "Arrr!"];
+    const images = ["img/map1.png", "img/map2.png", "img/map3.png"];
+    const activeElements = [];
+    const MIN_DISTANCE = 20;
+
+    function isOverlapping(x, y, w, h) {
+        for (const el of activeElements) {
+            if (x + w + MIN_DISTANCE < el.x ||
+                x > el.x + el.w + MIN_DISTANCE ||
+                y + h + MIN_DISTANCE < el.y ||
+                y > el.y + el.h + MIN_DISTANCE) continue;
+            return true;
+        }
+        return false;
+    }
+
+    function spawnFloatingItem() {
+        const isWord = Math.random() > 0.5;
+        let element, w, h;
+        const maxTries = 50;
+
+        for (let tries = 0; tries < maxTries; tries++) {
+            const x = Math.random() * (window.innerWidth - 160);
+            const y = Math.random() * (window.innerHeight - 160);
+
+            if (isWord) {
+                element = document.createElement('div');
+                element.textContent = words[Math.floor(Math.random() * words.length)];
+                element.className = 'floating-item';
+                element.style.position = 'absolute';
+                element.style.whiteSpace = 'nowrap';
+                element.style.left = `${x}px`;
+                element.style.top = `${y}px`;
+
+                document.body.appendChild(element);
+                w = element.offsetWidth;
+                h = element.offsetHeight;
+                document.body.removeChild(element);
+            } else {
+                element = document.createElement('img');
+                element.src = images[Math.floor(Math.random() * images.length)];
+                element.className = 'floating-image';
+                element.style.position = 'absolute';
+                w = 160 + Math.random() * 200;
+                element.style.width = `${w}px`;
+                h = w * 0.75;
+            }
+
+            if (!isOverlapping(x, y, w, h)) {
+                element.style.left = `${x}px`;
+                element.style.top = `${y}px`;
+                floatingContainer.appendChild(element);
+                activeElements.push({x, y, w, h, el: element});
+
+                element.animate([
+                    {transform: 'translateY(0) scale(1)', opacity: 0},
+                    {transform: 'translateY(-30px) scale(1)', opacity: 1, offset: 0.2},
+                    {transform: 'translateY(-35px) scale(1)', opacity: 1, offset: 0.8},
+                    {transform: 'translateY(-35px) scale(1)', opacity: 0}
+                ], {
+                    duration: 20000,
+                    easing: 'ease-in-out'
+                });
+
+                setTimeout(() => {
+                    element.remove();
+                    const index = activeElements.findIndex(e => e.el === element);
+                    if (index !== -1) activeElements.splice(index, 1);
+                }, 20000);
+
+                return;
+            }
+        }
+    }
+
+    function startFloatingItems() {
+        floatingInterval = setInterval(spawnFloatingItem, 3000 + Math.random() * 2000);
+    }
+
+    function stopFloatingItems() {
+        clearInterval(floatingInterval);
+        activeElements.forEach(e => e.el.remove());
+        activeElements.length = 0;
+    }
+
+    let svg, defs;
+
+    function startMapLines() {
+        svg = document.getElementById('map');
+
+        function sizeSVG() {
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.setAttribute('width', W);
+            svg.setAttribute('height', H);
+        }
+
+        sizeSVG();
+        window.addEventListener('resize', sizeSVG);
+
+        function spawnLine() {
+            const pts = makeRandomPointsOffscreen();
+            const d = buildSmoothCubicD(pts);
+
+            const visible = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            visible.classList.add('visible-dash');
+            visible.setAttribute('d', d);
+            visible.setAttribute('stroke', '#fff');
+            visible.setAttribute('stroke-width', String(rnd(4, 8)));
+            visible.setAttribute('fill', 'none');
+            visible.setAttribute('stroke-linecap', 'round');
+            visible.setAttribute('stroke-linejoin', 'round');
+            visible.setAttribute('stroke-dasharray', `${Math.floor(rnd(10, 20))} ${Math.floor(rnd(5, 12))}`);
+            svg.appendChild(visible);
+
+            if (!defs) {
+                defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                svg.appendChild(defs);
+            }
+
+            const maskId = 'revealMask_' + Math.floor(Math.random() * 1000000);
+            const mask = document.createElementNS('http://www.w3.org/2000/svg', 'mask');
+            mask.setAttribute('id', maskId);
+            mask.setAttribute('maskUnits', 'userSpaceOnUse');
+
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', 0);
+            rect.setAttribute('y', 0);
+            rect.setAttribute('width', '100%');
+            rect.setAttribute('height', '100%');
+            rect.setAttribute('fill', '#000');
+            mask.appendChild(rect);
+
+            const reveal = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            reveal.setAttribute('d', d);
+            reveal.setAttribute('stroke', '#fff');
+            reveal.setAttribute('fill', 'none');
+            reveal.setAttribute('stroke-linecap', 'round');
+            reveal.setAttribute('stroke-linejoin', 'round');
+            mask.appendChild(reveal);
+
+            defs.appendChild(mask);
+            visible.setAttribute('mask', `url(#${maskId})`);
+            visible.style.opacity = 1;
+
+            const len = reveal.getTotalLength();
+            reveal.style.strokeDasharray = len;
+            reveal.style.strokeDashoffset = len;
+
+            const revealDuration = Math.floor(rnd(11000, 40000));
+            anime({
+                targets: reveal,
+                strokeDashoffset: [len, 0],
+                duration: revealDuration,
+                easing: 'linear'
+            });
+
+            setTimeout(() => {
+                anime({
+                    targets: visible,
+                    opacity: [1, 0],
+                    duration: 1200,
+                    easing: 'easeOutSine',
+                    complete: () => {
+                        try {
+                            visible.remove();
+                        } catch (e) {
+                        }
+                        try {
+                            mask.remove();
+                        } catch (e) {
+                        }
+                    }
+                });
+            }, revealDuration + 500);
+        }
+
+        for (let i = 0; i < 1; i++) {
+            setTimeout(spawnLine, i * 5200);
+        }
+        lineInterval = setInterval(spawnLine, 15000);
+    }
+
+    function stopMapLines() {
+        clearInterval(lineInterval);
+        if (svg) {
+            while (svg.firstChild) {
+                svg.firstChild.remove();
+            }
+        }
+        defs = null;
+    }
+
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    function makeRandomPointsOffscreen() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const startSide = Math.floor(Math.random() * 4);
+        let start;
+        switch (startSide) {
+            case 0:
+                start = {x: -50, y: Math.random() * H};
+                break;
+            case 1:
+                start = {x: W + 50, y: Math.random() * H};
+                break;
+            case 2:
+                start = {x: Math.random() * W, y: -50};
+                break;
+            case 3:
+                start = {x: Math.random() * W, y: H + 50};
+                break;
+        }
+        const endSide = (startSide + 2) % 4;
+        let end;
+        switch (endSide) {
+            case 0:
+                end = {x: -50, y: Math.random() * H};
+                break;
+            case 1:
+                end = {x: W + 50, y: Math.random() * H};
+                break;
+            case 2:
+                end = {x: Math.random() * W, y: -50};
+                break;
+            case 3:
+                end = {x: Math.random() * W, y: H + 50};
+                break;
+        }
+        const midCount = 1 + Math.floor(Math.random() * 3);
+        const pts = [start];
+        for (let i = 0; i < midCount; i++) {
+            pts.push({
+                x: Math.random() * W * 0.8 + W * 0.1,
+                y: Math.random() * H * 0.8 + H * 0.1
+            });
+        }
+        pts.push(end);
+        return pts;
+    }
+
+    function buildSmoothCubicD(points) {
+        if (!points || points.length < 2) return '';
+        let d = `M${points[0].x},${points[0].y}`;
+        const jitter = (amp = 8) => (Math.random() - 0.5) * amp;
+        for (let i = 0; i < points.length - 1; i++) {
+            const p0 = i > 0 ? points[i - 1] : points[0];
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const p3 = i !== points.length - 2 ? points[i + 2] : p2;
+            const smoothing = 0.2;
+            let cp1x = p1.x + (p2.x - p0.x) * smoothing;
+            let cp1y = p1.y + (p2.y - p0.y) * smoothing;
+            let cp2x = p2.x - (p3.x - p1.x) * smoothing;
+            let cp2y = p2.y - (p3.y - p1.y) * smoothing;
+            cp1x += jitter();
+            cp1y += jitter();
+            cp2x += jitter();
+            cp2y += jitter();
+            d += ` C${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+        }
+        return d;
+    }
+</script>
+
+
+</body>
+</html>

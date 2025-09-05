@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/styles.css" />
-    <title>Heart Fish Animation</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+    <title> Carte Thema</title>
 
 </head>
 <body>
@@ -29,21 +29,22 @@
         <div class="gradient-text">
             <h1>Ahoi Piraten!</h1>
             <p>Der Schatz ruft! Segel hoch, <br> Mut an Bord – und auf ins Abenteuer!</p>
-            <button class="button-main">Test</button>
+            <a href="timer.html" target="_blank">
+                <button class="button-main">Test</button>
+            </a>
         </div>
-        <div class="gradient-map"><img src="map_new.png" alt=""></div>
 
         <svg viewBox="0 0 100vw 100vw" xmlns="http://www.w3.org/2000/svg" class="noiseBg">
             <filter id="noiseFilterBg">
-                <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch"/>
             </filter>
-            <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)" />
+            <rect width="100%" height="100%" preserveAspectRatio="xMidYMid meet" filter="url(#noiseFilterBg)"/>
         </svg>
 
         <svg xmlns="http://www.w3.org/2000/svg" class="svgBlur">
             <defs>
                 <filter id="goo">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
                     <feColorMatrix
                             in="blur"
                             mode="matrix"
@@ -53,7 +54,7 @@
                             0 0 0 18 -8"
                             result="goo"
                     />
-                    <feBlend in="SourceGraphic" in2="goo" />
+                    <feBlend in="SourceGraphic" in2="goo"/>
                 </filter>
             </defs>
         </svg>
@@ -71,12 +72,17 @@
     </div>
 </div>
 
+
 <div class="container" id="section-pulse">
-<!--    <div class="gradient-map"><img src="map_2.png" alt=""></div>-->
+
 
     <div class="pulse-item">
         <h2>Perbily ship</h2>
-        <p id="pulse-text">Wir haben die dunklen Stürme überstanden, die wilden Wellen gebrochen und die fernen Küsten erreicht. Jeder Schritt auf unserem Weg war ein Kampf, doch wir haben nie aufgegeben. Unsere Herzen schlagen im gleichen Takt wie die Trommel des Abenteuers. Nun ruft uns der nächste Horizont, voller Geheimnisse und Schätze, aber auch voller Prüfungen. Doch wir sind bereit – vereint, mutig und frei. Denn unsere größte Beute ist nicht nur Gold, sondern die Freiheit der endlosen Meere!</p>
+        <p id="pulse-text">Wir haben die dunklen Stürme überstanden, die wilden Wellen gebrochen und die fernen Küsten
+            erreicht. Jeder Schritt auf unserem Weg war ein Kampf, doch wir haben nie aufgegeben. Unsere Herzen schlagen
+            im gleichen Takt wie die Trommel des Abenteuers. Nun ruft uns der nächste Horizont, voller Geheimnisse und
+            Schätze, aber auch voller Prüfungen. Doch wir sind bereit – vereint, mutig und frei. Denn unsere größte
+            Beute ist nicht nur Gold, sondern die Freiheit der endlosen Meere!</p>
     </div>
 
 </div>
@@ -84,13 +90,106 @@
 <div class="container" id="section-wave">
     <div id="wave-overlay"></div>
 
+
+    <div class="wave-content">
+        <img id="logo" src="logo.svg" alt="logo">
+        <div class="gradient-text">
+            <h1>Bereit für das Abenteuer?</h1>
+            <p>Drücken Sie den Knopf, um Ihre Vorbereitung zu starten!</p>
+            <a href="timer.html" target="_blank">
+                <button class="button-main">Jetzt starten</button>
+            </a>
+        </div>
+    </div>
 </div>
-<div class="container" id="section-fish">fish</div>
-<div class="container" id="section-bubbles">Beer</div>
-<div class="container" id="section-octopus">Tentacles</div>
+
 <div class="container" id="section-end">End</div>
 
+<div class="map-container">
+    <svg xmlns="http://www.w3.org/2000/svg" id="map"
+         style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;">
+        <defs>
+            <mask id="revealMask">
+                <rect width="100%" height="100%" fill="black"/>
+                <path id="reveal-line" d=""
+                      fill="none"
+                      stroke="white"
+                      stroke-width="6"
+                      stroke-dasharray="20 15"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </mask>
+        </defs>
+        <path id="visible-path" d=""
+              fill="none"
+              stroke="white"
+              stroke-width="6"
+              stroke-dasharray="20 15"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              mask="url(#revealMask)"/>
+    </svg>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const visiblePath = document.getElementById("visible-path");
+        const revealPath = document.getElementById("reveal-line");
+        const svg = document.getElementById("map");
+
+        const pageHeight = document.body.scrollHeight;
+        const pageWidth = window.innerWidth;
+        svg.setAttribute('viewBox', `0 0 ${pageWidth} ${pageHeight}`);
+        svg.style.height = pageHeight + 'px';
+
+        const steps = 80;
+        const points = [];
+        for (let i = 0; i <= steps; i++) {
+            const y = i * (pageHeight / steps);
+            const x = Math.random() * (pageWidth * 0.7) + pageWidth * 0.15;
+            points.push({x, y});
+        }
+
+        let d = `M ${points[0].x} ${points[0].y}`;
+        const smoothing = 0.2;
+        for (let i = 0; i < points.length - 1; i++) {
+            const p0 = i > 0 ? points[i - 1] : points[i];
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const p3 = i < points.length - 2 ? points[i + 2] : p2;
+
+            const cp1x = p1.x + (p2.x - p0.x) * smoothing;
+            const cp1y = p1.y + (p2.y - p0.y) * smoothing;
+            const cp2x = p2.x - (p3.x - p1.x) * smoothing;
+            const cp2y = p2.y - (p3.y - p1.y) * smoothing;
+
+            d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+        }
+
+        visiblePath.setAttribute("d", d);
+        revealPath.setAttribute("d", d);
+
+        const length = revealPath.getTotalLength();
+        revealPath.style.strokeDasharray = length;
+        revealPath.style.strokeDashoffset = length;
+
+        let maxProgress = 0;
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            const targetProgress = length * scrollPercent;
+
+            if (targetProgress > maxProgress) {
+                maxProgress = targetProgress;
+                revealPath.style.strokeDashoffset = length - maxProgress;
+            }
+        });
+    });
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+
 <script>
     const heartPath = document.querySelector('#heart path');
     const heart = document.querySelector('#heart');
@@ -102,13 +201,12 @@
     let pulseAnimation = anime({
         targets: heart,
         scale: [
-            { value: 1.4, duration: 600, easing: 'easeInOutQuad' },
-            { value: 1, duration: 800, easing: 'easeInOutQuad' }
+            {value: 1.4, duration: 600, easing: 'easeInOutQuad'},
+            {value: 1, duration: 800, easing: 'easeInOutQuad'}
         ],
         loop: true,
         autoplay: false
     });
-
 
 
     heart.style.opacity = 0;
@@ -125,63 +223,75 @@
         const sectionPulseTop = sectionPulse.offsetTop;
         const sectionWaveTop = document.getElementById('section-wave').offsetTop;
 
-        if(scrollY + window.innerHeight * buffer >= sectionPulseTop &&
-            scrollY + window.innerHeight * 0.1 < sectionWaveTop){
+        if (scrollY + window.innerHeight * buffer >= sectionPulseTop &&
+            scrollY + window.innerHeight * 0.1 < sectionWaveTop) {
             heart.style.transition = 'opacity 0.5s';
             heart.style.opacity = 1;
             heart.style.pointerEvents = 'auto';
-            heartPath.setAttribute('fill','#E51D3A');
+            heartPath.setAttribute('fill', '#E51D3A');
             pulseAnimation.play();
         } else {
             heart.style.transition = 'opacity 0.5s';
             heart.style.opacity = 0;
             heart.style.pointerEvents = 'none';
             pulseAnimation.pause();
-            heartPath.setAttribute('fill','#2A2C2E');
+            heartPath.setAttribute('fill', '#2A2C2E');
         }
     });
 
 
-    function observeSection(section,onEnter,onLeave){
-        const observer = new IntersectionObserver(entries=>{
-            entries.forEach(entry=>{
-                if(entry.isIntersecting) onEnter();
+    function observeSection(section, onEnter, onLeave) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) onEnter();
                 else onLeave();
             });
-        }, {threshold:0.7});
+        }, {threshold: 0.7});
         observer.observe(section);
     }
 
 </script>
 
 
-
 <script type="module">
-    import { animate, createTimeline, stagger, text, utils } from "https://esm.sh/animejs@4.1.1";
+    import {animate, text, utils, createTimer} from "https://esm.sh/animejs@4.1.1";
 
-    const coords = [];
     const pulseTextSelector = '#pulse-text';
+    let pointerX = 0, pointerY = 0;
+    const radius = 40;
+    const rects = [], animations = [];
 
-    let split;
+    const split = text.split(pulseTextSelector, {chars: true});
+    const {chars} = split;
 
-    const splitAndAnimate = () => {
-        split = text.split(pulseTextSelector, { lines: true });
+    const getRect = ($c, i) => rects[i] = $c.getBoundingClientRect();
+    chars.forEach(getRect);
+    window.addEventListener('resize', () => chars.forEach(getRect));
 
+    const animateChar = ($c, i) => {
+        const anim = animations[i];
+        if (anim && anim.progress < 0.5) return;
 
+        const rect = rects[i];
+        const dx = pointerX - (rect.left + rect.width * 0.5);
+        const dy = pointerY - (rect.top + rect.height * 0.5);
+        const distanceSquared = dx * dx + dy * dy;
 
-        split.addEffect(split => {
-            split.words.forEach(($el,i)=>{
-                const c = coords[i];
-                if(c) utils.set($el, {x:c.x, y:c.y});
-                $el.addEventListener('pointerenter', () => {
-                    animate($el, { x: utils.random(-10,10), y: utils.random(-10,10) });
-                });
+        if (distanceSquared <= radius * radius) {
+            animations[i] = animate($c, {
+                keyframes: [
+                    {x: utils.random(-radius, radius), y: utils.random(-radius, radius)},
+                    {x: 0, y: 0, ease: 'inOutQuad', delay: 500, duration: 1000}
+                ]
             });
-            return () => { split.words.forEach((w,i)=>coords[i]={x:utils.get(w,'x'), y:utils.get(w,'y')}); };
-        });
-    };
+        }
+    }
+    document.addEventListener('pointermove', e => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+    });
 
-    splitAndAnimate();
+    createTimer({onUpdate: () => chars.forEach(animateChar)});
 
     const waveOverlay = document.getElementById('wave-overlay');
     const sectionWave = document.getElementById('section-wave');
@@ -190,37 +300,36 @@
 
     const observerWave = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if(entry.isIntersecting){
-                if(!waveActive){
+            if (entry.isIntersecting) {
+                if (!waveActive) {
                     anime({
                         targets: waveOverlay,
                         height: '100%',
                         easing: 'easeInOutSine',
-                        duration: 1500
+                        duration: 1200
                     });
                     waveActive = true;
                 }
             } else {
                 const scrollY = window.scrollY || window.pageYOffset;
                 const sectionTop = sectionWave.offsetTop;
-                if(scrollY < sectionTop){
+                if (scrollY < sectionTop) {
                     anime({
                         targets: waveOverlay,
                         height: '0%',
                         easing: 'easeInOutSine',
-                        duration: 1500
+                        duration: 500
                     });
                     waveActive = false;
                 }
             }
         });
-    }, { threshold: 0.5 });
+    }, {threshold: 0.5});
 
     observerWave.observe(sectionWave);
 
 
 </script>
-
 
 
 </body>
